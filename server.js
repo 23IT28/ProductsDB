@@ -1,26 +1,27 @@
-// const express = require("express");
 import express from "express";
-import connectToDb from "./config/connectToDb.js";
 import mongoose from "mongoose";
-const app = express();
-const port = 3000;
+import connectDB from "./config/db.js";
+import productRoutes from "./routes/productRoutes.js";
 
-await connectToDb();
+const app = express();
+const PORT = 3000;
+
+await connectDB();
+
+app.use(express.json());
+
+app.use("/api/products", productRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Hello World!");
-});
-
-app.get("/test", (req, res) => {
-  res.send("test");
+  res.send("Welcome to Product Management API");
 });
 
 mongoose.connection.on("connected", () => {
-  app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`);
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
   });
 });
 
-mongoose.connection.on("error", (error) => {
-  console.log(error);
+mongoose.connection.on("error", (err) => {
+  console.error("MongoDB Error:", err);
 });

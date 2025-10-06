@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 const connectToDb = async () => {
   try {
-    mongoose.connect("mongodb://127.0.0.1:27017/campus-connect");
+    mongoose.connect("mongodb://127.0.0.1:27017/productsDB");
   } catch (error) {
     console.log(error.message);
   }
